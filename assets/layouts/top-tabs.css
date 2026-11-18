@@ -1,0 +1,96 @@
+/* @name: Top tabs */
+/* @requires: .layout-container, .layout-left, .aside-container, .aside-body-top, .aside-body-bottom, .aside-menu, .layout-right */
+/* Navigation as a text tab strip along the top; content gets the full width.
+   On narrow windows the strip scrolls sideways.
+
+   Keychron's own rules use very specific selectors, so everything we change
+   here is !important (theirs never are). */
+
+/* Room the page needs, so a fixed UI size shrinks instead of cutting
+   content off in small windows: 24px of padding (the tabs are above, not beside), plus about 94rem of content. */
+:root { --kt-fit-fixed: 24px; --kt-fit-rem: 94; }
+
+.layout-container { flex-direction: column !important; padding: 0 !important; }
+
+.layout-left {
+  flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: auto !important;
+  padding: 6px 10px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--gray_6) !important;
+}
+.aside-container {
+  flex-direction: row !important; align-items: center !important;
+  width: 100% !important; height: auto !important;
+}
+.aside-header { display: none !important; }
+.aside-body {
+  flex-direction: row !important; align-items: center !important;
+  width: 100% !important; height: auto !important; overflow: visible !important;
+}
+.aside-body-top {
+  display: flex !important; flex-direction: row !important; align-items: center !important;
+  flex: 1 1 auto !important; min-width: 0 !important; height: auto !important;
+}
+.aside-body-top > .connect-wrapper, .connect-bottom, common-connect-devices {
+  flex: 0 0 auto !important; width: auto !important;
+}
+.aside-body-top > .connect-wrapper { margin-right: 10px !important; background: transparent !important; }
+.aside-body-top > div[style*="overflow"] {
+  display: flex !important; flex-direction: row !important; align-items: center !important; gap: 2px !important;
+  flex: 1 1 auto !important; min-width: 120px !important;
+  margin-top: 0 !important; overflow-x: auto !important; overflow-y: hidden !important;
+}
+.aside-body-top > div[style*="overflow"]::-webkit-scrollbar { display: none !important; }
+.aside-body-bottom {
+  display: flex !important; flex-direction: row !important; align-items: center !important;
+  width: auto !important; height: auto !important; margin: 0 !important;
+}
+
+/* devices: small chips side by side */
+/* (no flex gap: the empty dialog placeholders in here would get one too) */
+common-connect-devices { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 0 !important; }
+.keymap-connected { width: auto !important; margin: 0 !important; }
+.keymap-connected + .keymap-connected { margin-left: 4px !important; }
+.connected-device { border-radius: 6px !important; }
+.connected-device-title { padding: 4px 8px !important; }
+.connected-device-title > img { width: 22px !important; height: 22px !important; margin-right: 6px !important; }
+.connected-device-title .device-info-wrapper { width: auto !important; max-width: 130px !important; flex: 0 1 auto !important; }
+.device-name { font-size: 12px !important; -webkit-line-clamp: 1 !important; white-space: nowrap !important; }
+
+/* "Connect" (before a device is picked): a chip the height of a tab */
+.keymap-unconnected { width: auto !important; height: 32px !important; border-radius: 6px !important; }
+.keymap-unconnected-wrapper { padding: 0 12px !important; box-sizing: border-box !important; }
+.keymap-unconnected-wrapper span { font: 600 12.5px/1 "Segoe UI", system-ui, sans-serif !important; white-space: nowrap !important; }
+.keymap-unconnected-wrapper .icon { margin-right: 6px !important; }
+.keymap-unconnected > .loading > div { display: none !important; }
+
+/* tabs */
+.aside-menu {
+  position: relative !important;
+  display: flex !important; flex: 0 0 auto !important; align-items: center !important; gap: 7px !important;
+  width: auto !important; height: 32px !important; box-sizing: border-box !important;
+  padding: 0 9px !important; margin: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--text_5) !important;
+}
+.aside-menu::after { display: none !important; }      /* Keychron's gradient glow */
+.aside-menu > span {
+  padding: 0 !important; overflow: visible !important;
+  font: 400 12.5px/1 "Segoe UI", system-ui, sans-serif !important;
+  color: inherit !important;
+}
+/* text-only tabs: 13 sections with icons don't fit a normal window */
+.aside-menu .icon, .aside-menu > i, .aside-menu > img { display: none !important; }
+.aside-menu:hover { background: var(--control_7) !important; color: var(--text_4) !important; }
+.aside-menu.aside-menu-active { color: var(--text_4) !important; }
+.aside-menu.aside-menu-active::before {
+  content: "" !important; position: absolute !important; left: 9px !important; right: 9px !important; bottom: 0 !important;
+  height: 2px !important; border-radius: 1px !important; background: var(--brand_1) !important;
+}
+
+/* the "Launcher - V1.x" line (the version is in Settings) */
+.aside-container > .version { display: none !important; }
+
+.layout-right { flex: 1 1 auto !important; min-height: 0 !important; padding: 12px !important; }

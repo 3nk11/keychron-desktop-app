@@ -1,0 +1,41 @@
+/* @name: Rosé Pine */
+/* Muted purple base, soft rose accent.
+   Overrides Keychron's dark-mode design tokens. Edit freely: this file
+   reloads live while it's the active theme. Full token list: README.md */
+
+html:root.dark-theme {
+  /* surfaces */
+  --bg_1: #191724;
+  --card_1: #1F1D2E;
+  --control_11: #1F1D2E;
+  --card_3: #393552;
+  --card_4: #26233A;
+  --control_6: #26233A;
+  --control_14: #403D52;
+
+  /* accent (Keychron orange by default) */
+  --brand_1: #EBBCBA;
+  --text_1: #EBBCBA;
+  --control_1: #EBBCBA;
+  --brand_2: #B4637A;
+  --control_15: rgba(235, 188, 186, 0.14);
+  /* the raised "selected key" bevel uses an accent highlight + shade */
+  --shadow_3: 0.0938rem 0.0938rem 0.125rem 0 #F6DCDA inset,
+              -0.1875rem -0.1875rem 0.5rem 0 #B4637A inset,
+              0.125rem 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.30),
+              0.25rem 0.25rem 0.75rem 0 rgba(0, 0, 0, 0.25);
+
+  /* text */
+  --text_2: #E0DEF4;
+  --text_4: #E0DEF4;
+  --gray_1: #E0DEF4;
+  --control_9: #E0DEF4;
+  --text_5: rgba(224, 222, 244, 0.6);
+  --text_6: rgba(224, 222, 244, 0.4);
+  --text_7: rgba(224, 222, 244, 0.3);
+  --text_8: rgba(224, 222, 244, 0.2);
+  --text_9: rgba(224, 222, 244, 0.6);
+
+  /* font, if you want one (must be installed):
+  --font_family: "Segoe UI"; */
+}

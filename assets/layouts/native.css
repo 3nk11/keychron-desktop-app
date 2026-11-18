@@ -1,0 +1,68 @@
+/* @name: Native */
+/* @requires: .layout-container, .layout-left, .aside-container, .aside-body-top, .aside-body-bottom, .aside-menu, .layout-right */
+/* Windows-app layout: the sidebar is flush with the window edge instead of a
+   floating card, the logo is gone (the title bar has it), navigation looks
+   like a Fluent NavigationView, and content fills the window.
+
+   Keychron's own rules use very specific selectors, so everything we change
+   here is !important (theirs never are). */
+
+/* Room the page needs, so a fixed UI size shrinks instead of cutting
+   content off in small windows: the 216px sidebar + 24px of padding, plus about 94rem of content. */
+:root { --kt-fit-fixed: 240px; --kt-fit-rem: 94; }
+
+.layout-container { padding: 0 !important; }
+
+.layout-left {
+  flex: 0 0 216px !important; width: 216px !important; max-width: 216px !important;
+  padding: 10px 8px 8px !important; box-sizing: border-box !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-right: 1px solid var(--gray_6) !important;
+}
+.aside-container { width: 100% !important; }
+.aside-header { display: none !important; }
+.aside-body, .aside-body-top, .aside-body-bottom { width: 100% !important; }
+
+/* devices at the top: a compact row each */
+.keymap-connected { width: 100% !important; }
+.connected-device { border-radius: 6px !important; }
+.connected-device-title { padding: 8px 10px !important; }
+.connected-device-title > img { width: 28px !important; height: 28px !important; margin-right: 10px !important; }
+.device-name { font-size: 12.5px !important; }
+
+/* "Connect" (before a device is picked): a normal-height button */
+.keymap-unconnected { height: 40px !important; border-radius: 6px !important; }
+.keymap-unconnected-wrapper span { font: 600 13px/1 "Segoe UI", system-ui, sans-serif !important; white-space: nowrap !important; }
+.keymap-unconnected-wrapper .icon { margin-right: 8px !important; }
+
+/* navigation items */
+.aside-menu {
+  position: relative !important;
+  display: flex !important; align-items: center !important; gap: 12px !important;
+  width: 100% !important; height: 36px !important; box-sizing: border-box !important;
+  padding: 0 12px !important; margin: 0 0 2px !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: var(--text_5) !important;
+}
+.aside-menu::after { display: none !important; }      /* Keychron's gradient glow */
+.aside-menu > span {
+  padding: 0 !important;
+  font: 400 13px/1 "Segoe UI", system-ui, sans-serif !important;
+  color: inherit !important;
+}
+.aside-menu .icon { font-size: 16px !important; line-height: 1 !important; display: flex !important; }
+.aside-menu .icon i, .aside-menu .iconfont { font-size: 16px !important; color: inherit !important; }
+.aside-menu:hover { background: var(--control_7) !important; color: var(--text_4) !important; }
+.aside-menu.aside-menu-active { background: var(--control_8) !important; color: var(--text_4) !important; }
+.aside-menu.aside-menu-active::before {
+  content: "" !important; position: absolute !important; left: 0 !important; top: 10px !important; bottom: 10px !important;
+  width: 3px !important; border-radius: 2px !important; background: var(--brand_1) !important;
+}
+
+/* the "Launcher - V1.x" line (the version is in Settings) */
+.aside-container > .version { display: none !important; }
+
+/* content: an even gutter instead of the floating-card margins */
+.layout-right { padding: 12px !important; }

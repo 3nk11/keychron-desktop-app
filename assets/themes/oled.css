@@ -1,0 +1,44 @@
+/* @name: OLED Black */
+/* True black surfaces, Keychron orange kept.
+   Overrides Keychron's dark-mode design tokens. Edit freely: this file
+   reloads live while it's the active theme. Full token list: README.md */
+
+html:root.dark-theme {
+  /* surfaces */
+  --bg_1: #000000;
+  --card_1: #0A0A0A;
+  --control_11: #0A0A0A;
+  --card_3: #262626;
+  --card_4: #1A1A1A;
+  --control_6: #141414;
+  --control_14: #2E2E2E;
+
+  /* accent (Keychron orange by default) */
+  --brand_1: #E55F2E;
+  --text_1: #E55F2E;
+  --control_1: #E55F2E;
+  --brand_2: #9C5033;
+  --control_15: rgba(229, 95, 46, 0.14);
+  /* the raised "selected key" bevel uses an accent highlight + shade */
+  --shadow_3: 0.0938rem 0.0938rem 0.125rem 0 #F5B997 inset,
+              -0.1875rem -0.1875rem 0.5rem 0 #9C5033 inset,
+              0.125rem 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.30),
+              0.25rem 0.25rem 0.75rem 0 rgba(0, 0, 0, 0.25);
+
+  /* text */
+  --text_2: #FFFFFF;
+  --text_4: #FFFFFF;
+  --gray_1: #FFFFFF;
+  --control_9: #FFFFFF;
+  --text_5: rgba(255, 255, 255, 0.6);
+  --text_6: rgba(255, 255, 255, 0.4);
+  --text_7: rgba(255, 255, 255, 0.3);
+  --text_8: rgba(255, 255, 255, 0.2);
+  --text_9: rgba(255, 255, 255, 0.6);
+
+  /* font, if you want one (must be installed):
+  --font_family: "Segoe UI"; */
+
+  /* title bar can be themed separately too: */
+  --kt-titlebar-bg: #000000;
+}

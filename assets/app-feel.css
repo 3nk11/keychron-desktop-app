@@ -1,0 +1,32 @@
+/* App feel: undo the browser tells. Toggled from the palette menu; applies
+   on top of any layout. */
+
+/* native apps use the arrow cursor on buttons, not the hand */
+*, *::before, *::after { cursor: default !important; }
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+textarea, [contenteditable=""], [contenteditable="true"],
+.ant-input, .ant-input-number-input, .ant-select-selection-search-input {
+  cursor: text !important;
+}
+
+/* no selecting UI text; inputs still work */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable], .ant-input, pre, code {
+  -webkit-user-select: text; user-select: text;
+}
+img, a { -webkit-user-drag: none; }
+
+/* thin scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: var(--gray_5); border-radius: 5px;
+  border: 3px solid transparent; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--control_3); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+
+/* clicking doesn't leave focus rings (keyboard focus still shows) */
+:focus:not(:focus-visible) { outline: none !important; }
+
+/* the guided walkthrough overlays */
+app-onboarding { display: none !important; }

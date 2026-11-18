@@ -1,0 +1,90 @@
+/* @name: Compact rail */
+/* @requires: .layout-container, .layout-left, .aside-container, .aside-body-top, .aside-body-bottom, .aside-menu, .layout-right */
+/* Icon-only navigation rail (like VS Code or Discord): the most room for the
+   keyboard. Hover an icon for its name.
+
+   Keychron's own rules use very specific selectors, so everything we change
+   here is !important (theirs never are). */
+
+/* Room the page needs, so a fixed UI size shrinks instead of cutting
+   content off in small windows: the 60px rail + 24px of padding, plus about 94rem of content. */
+:root { --kt-fit-fixed: 84px; --kt-fit-rem: 94; }
+
+.layout-container { padding: 0 !important; }
+
+.layout-left {
+  flex: 0 0 60px !important; width: 60px !important; max-width: 60px !important;
+  padding: 10px 8px 8px !important; box-sizing: border-box !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-right: 1px solid var(--gray_6) !important;
+}
+.aside-container, .aside-body, .aside-body-top, .aside-body-bottom { width: 100% !important; }
+.aside-header { display: none !important; }
+
+/* devices: just the picture */
+.keymap-connected { width: 100% !important; }
+.keymap-connected + .keymap-connected { margin-top: 4px !important; }
+.connected-device { border-radius: 6px !important; }
+.connected-device-title { padding: 6px 0 !important; justify-content: center !important; }
+.connected-device-title > img { width: 28px !important; height: 28px !important; margin: 0 !important; }
+.device-info-wrapper, .dropdown-arrow { display: none !important; }
+
+/* "Connect" (before a device is picked): icon only, the label on hover */
+.keymap-unconnected {
+  position: relative !important;
+  width: 44px !important; height: 40px !important; margin: 0 auto !important;
+  border-radius: 6px !important;
+}
+.keymap-unconnected-wrapper .icon { margin: 0 !important; }
+.keymap-unconnected-wrapper span {
+  display: none !important;
+  position: fixed !important; left: 62px !important; z-index: 10000 !important;
+  padding: 6px 10px !important; border-radius: 5px !important; white-space: nowrap !important;
+  font: 400 12px/1 "Segoe UI", system-ui, sans-serif !important;
+  color: var(--text_4) !important; background: var(--card_3) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  pointer-events: none !important;
+}
+.keymap-unconnected-wrapper:hover span { display: block !important; }
+.keymap-unconnected > .loading > div { display: none !important; }  /* "Connecting..." text */
+
+/* navigation */
+.aside-body-top > div[style*="overflow"] { overflow-x: hidden !important; }
+.aside-menu {
+  position: relative !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  width: 44px !important; height: 40px !important; box-sizing: border-box !important;
+  padding: 0 !important; margin: 0 0 4px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--text_5) !important;
+}
+.aside-menu::after { display: none !important; }      /* Keychron's gradient glow */
+.aside-menu .icon { font-size: 18px !important; line-height: 1 !important; display: flex !important; margin: 0 !important; }
+.aside-menu .icon i, .aside-menu .iconfont { font-size: 18px !important; color: inherit !important; }
+.aside-menu:hover { background: var(--control_7) !important; color: var(--text_4) !important; }
+.aside-menu.aside-menu-active { background: var(--control_8) !important; color: var(--text_4) !important; }
+.aside-menu.aside-menu-active::before {
+  content: "" !important; position: absolute !important; left: 0 !important; top: 11px !important; bottom: 11px !important;
+  width: 3px !important; border-radius: 2px !important; background: var(--brand_1) !important;
+}
+
+/* the label becomes a tooltip. position: fixed with top: auto keeps it on
+   the item's row but escapes the menu's scroll clipping */
+.aside-menu > span {
+  display: none !important;
+  position: fixed !important; left: 62px !important; z-index: 10000 !important;
+  padding: 6px 10px !important; border-radius: 5px !important;
+  white-space: nowrap !important; overflow: visible !important;
+  font: 400 12px/1 "Segoe UI", system-ui, sans-serif !important;
+  color: var(--text_4) !important; background: var(--card_3) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  pointer-events: none !important;
+}
+.aside-menu:hover > span { display: block !important; }
+
+/* the "Launcher - V1.x" line (the version is in Settings) */
+.aside-container > .version { display: none !important; }
+
+.layout-right { padding: 12px !important; }

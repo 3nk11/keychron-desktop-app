@@ -1,0 +1,41 @@
+/* @name: Nord */
+/* Arctic blue-grey, frost accent.
+   Overrides Keychron's dark-mode design tokens. Edit freely: this file
+   reloads live while it's the active theme. Full token list: README.md */
+
+html:root.dark-theme {
+  /* surfaces */
+  --bg_1: #2E3440;
+  --card_1: #3B4252;
+  --control_11: #3B4252;
+  --card_3: #4C566A;
+  --card_4: #434C5E;
+  --control_6: #3B4252;
+  --control_14: #4C566A;
+
+  /* accent (Keychron orange by default) */
+  --brand_1: #88C0D0;
+  --text_1: #88C0D0;
+  --control_1: #88C0D0;
+  --brand_2: #5E81AC;
+  --control_15: rgba(136, 192, 208, 0.14);
+  /* the raised "selected key" bevel uses an accent highlight + shade */
+  --shadow_3: 0.0938rem 0.0938rem 0.125rem 0 #C2E4EC inset,
+              -0.1875rem -0.1875rem 0.5rem 0 #5E81AC inset,
+              0.125rem 0.125rem 0.25rem 0 rgba(0, 0, 0, 0.30),
+              0.25rem 0.25rem 0.75rem 0 rgba(0, 0, 0, 0.25);
+
+  /* text */
+  --text_2: #ECEFF4;
+  --text_4: #ECEFF4;
+  --gray_1: #ECEFF4;
+  --control_9: #ECEFF4;
+  --text_5: rgba(236, 239, 244, 0.6);
+  --text_6: rgba(236, 239, 244, 0.4);
+  --text_7: rgba(236, 239, 244, 0.3);
+  --text_8: rgba(236, 239, 244, 0.2);
+  --text_9: rgba(236, 239, 244, 0.6);
+
+  /* font, if you want one (must be installed):
+  --font_family: "Segoe UI"; */
+}

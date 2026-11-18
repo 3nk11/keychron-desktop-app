@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller (build.bat regenerates these)
+build/
+dist/
+*.spec
+version_info.txt
+
+# local files
+*.lnk
+/*.PNG
+/*.png
+*.log
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
