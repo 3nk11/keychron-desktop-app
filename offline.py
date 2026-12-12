@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-HOST = "launcher.keychron.com"
+HOST = "launcher.keychron.cn"  # .com's /static and /vapi were broken (404) on 2026-12-12; same build on .cn
 ORIGIN = f"https://{HOST}/"
 HASHED = re.compile(r"\.[0-9a-f]{16}\.(?:js|css)$")  # content-hashed: never changes
 SKIP = re.compile(r"^/vapi/ai-")  # usage statistics

@@ -37,9 +37,9 @@ from version import APP_VERSION
 from themes import BOOTSTRAP_JS, EDITOR_FONTS, Themes, editor_params, set_theme_js, swatch
 
 APP_NAME = "Keychron Launcher"
-URL = "https://launcher.keychron.com/"
+URL = offline.ORIGIN
 # Pages allowed to load inside the window; anything else opens in the browser.
-ALLOWED_HOSTS = ("keychron.com",)
+ALLOWED_HOSTS = ("keychron.com", "keychron.cn")
 
 FROZEN = getattr(sys, "frozen", False)
 HERE = Path(sys.executable).parent if FROZEN else Path(__file__).resolve().parent
