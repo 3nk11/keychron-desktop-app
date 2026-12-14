@@ -6,7 +6,7 @@ Keychron's own launcher (the website inside the window) has its own version,
 which the flyout reads from the page.
 """
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 
 
 def write_version_file(path="version_info.txt"):

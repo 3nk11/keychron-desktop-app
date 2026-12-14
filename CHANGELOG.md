@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- Keychron server problems: if launcher.keychron.com fails to serve the
+  launcher's data (translations, keyboard definitions, the product API), the
+  app now uses its saved offline copy instead and shows a **Keychron server
+  issue** label. Before, the launcher showed raw translation keys and got
+  stuck on "connecting". Reported by @DEX-zha in #1.
+
 ## 1.1.0
 
 - Offline use: a copy of Keychron's launcher is saved while online, and the

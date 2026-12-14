@@ -34,6 +34,11 @@ HOST = "launcher.keychron.com"
 ORIGIN = f"https://{HOST}/"
 HASHED = re.compile(r"\.[0-9a-f]{16}\.(?:js|css)$")  # content-hashed: never changes
 SKIP = re.compile(r"^/vapi/ai-")  # usage statistics
+# The data the launcher loads at runtime: translations, keyboard definitions,
+# key layouts and the product API. On 2026-12-12 keychron.com answered 404
+# for these while the page itself loaded, which left the launcher showing raw
+# translation keys and stuck on "connecting" (reported in PR #1).
+FALLBACK = re.compile(r"^/(?:static/|vapi/v2/)")
 FRESH_SECONDS = 24 * 3600
 KEEP_SNAPSHOTS = 3
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) KeychronTray-offline-copy"
@@ -74,6 +79,17 @@ def content_type(key: str, header: str = "") -> str:
     if key.startswith("/vapi/"):
         return TYPES[".json"]
     return TYPES.get(ext, "application/octet-stream")
+
+
+def fetch(origin: str, key: str, timeout=15.0):
+    """(status, body, content type) of one file. Raises OSError when the
+    server can't be reached at all."""
+    req = urllib.request.Request(origin + key.lstrip("/"), headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read(), r.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as e:
+        return e.code, b"", ""
 
 
 def internet_up(timeout=3.0) -> bool:
@@ -150,6 +166,15 @@ class OfflineCopy:
             return None
         p = self.files / f"index-{s['id']}.html"
         return p if p.is_file() else None
+
+    def put(self, key, body: bytes, ctype: str):
+        """Save a file the app fetched itself (see App._fetch_with_fallback)."""
+        if key and not SKIP.match(key):
+            try:
+                self._store(key, body, ctype)
+                self._save()
+            except OSError:
+                self.log.exception("offline: put %s", key)
 
     def has_copy(self) -> bool:
         return self.index_path() is not None

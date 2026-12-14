@@ -149,6 +149,10 @@ break is the styling, which depends on their page:
   one is missing, the layout is switched off for the session and you see
   Keychron's own layout, with a **Layout off** label. Picking the layout again
   retries it.
+- **Server problems:** if keychron.com stops serving the launcher's data
+  (translations, keyboard definitions), the app uses the saved copy instead
+  and shows a **Keychron server issue** label. The app never contacts any
+  other server for this.
 - **Going back:** the last 3 Keychron versions are kept. When Keychron
   publishes a new one, the tray tells you. The flyout's **Keychron version**
   section can then keep an older one until the app catches up; a grey label

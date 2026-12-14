@@ -259,6 +259,7 @@ class App:
         self.layout_paused = None  # a layout turned off this session (page changed)
         self.page_version = None  # Keychron's version, as the page shows it
         self._saved_id = None  # the copy of the live page saved this session
+        self._server_trouble = False  # keychron.com failing for runtime data
         self._wanted = set()  # files the page fetched online, to save once they arrive
         self.copy = offline.OfflineCopy(OFFLINE_DIR, log, get_pinned=lambda: self.settings.get("keychron_pin"),
                                         on_new_version=self.on_keychron_updated)
@@ -423,14 +424,65 @@ class App:
         sid = self.settings.get("keychron_pin")
         return sid if sid and self.copy.index_path(sid) else None
 
-    def _response(self, core, path=None, ctype=None, status=200):
+    def _response(self, core, path=None, ctype=None, status=200, body=None):
+        from System import Array, Byte
         from System.IO import File, MemoryStream
 
-        if path is None:
-            return core.Environment.CreateWebResourceResponse(None, status, "Not available offline", "")
-        stream = MemoryStream(File.ReadAllBytes(str(path)))
+        if path is None and body is None:
+            return core.Environment.CreateWebResourceResponse(None, status, "Not available", "")
+        data = File.ReadAllBytes(str(path)) if body is None else Array[Byte](body)
         return core.Environment.CreateWebResourceResponse(
-            stream, 200, "OK", f"Content-Type: {ctype}\r\nCache-Control: no-store")
+            MemoryStream(data), 200, "OK", f"Content-Type: {ctype or 'application/octet-stream'}\r\nCache-Control: no-store")
+
+    def _fetch_with_fallback(self, core, args, deferral, key):
+        """Worker thread: a runtime data file (offline.FALLBACK) from
+        keychron.com, or from the saved copy if that fails. The page waits on
+        the deferral meanwhile. No other server is ever asked."""
+        result, source, first_status = None, None, None
+        try:
+            status, body, ctype = offline.fetch(offline.ORIGIN, key)
+        except OSError as e:
+            status, body, ctype = None, b"", str(e)
+        first_status = status
+        if status == 200:
+            result, source = (body, ctype), offline.ORIGIN
+        else:
+            log.warning("fallback: %s%s answered %s", offline.ORIGIN, key.lstrip("/"), status or ctype)
+        if result is None:
+            hit = self.copy.lookup(key)
+            if hit:
+                result, source = (hit[0].read_bytes(), hit[1]), "saved copy"
+        if result and source != "saved copy":
+            self.copy.put(key, *result)
+        if source and source != offline.ORIGIN:
+            log.warning("fallback: %s served from %s", key, source)
+
+        def respond():
+            try:
+                if result:
+                    args.Response = self._response(core, body=result[0], ctype=result[1])
+                else:  # not saved either: let the page see keychron.com's error
+                    args.Response = self._response(core, status=first_status or 502)
+                self.set_server_badge(source not in (None, offline.ORIGIN))
+            except Exception:
+                log.exception("fallback respond")
+            finally:
+                deferral.Complete()
+        self.on_ui(respond)
+
+    def set_server_badge(self, on):
+        if not self.titlebar or on == self._server_trouble:
+            return
+        self._server_trouble = on
+        if on:
+            self.titlebar.set_badge(
+                "server", "Keychron server issue",
+                "Some of the launcher's data isn't loading from launcher.keychron.com,\n"
+                "so the app is using its saved copy instead. Keyboards you've connected\n"
+                "before work as usual; a model never connected online can't be set up\n"
+                "until Keychron's server is back.", AMBER)
+        else:
+            self.titlebar.set_badge("server", None)
 
     def on_resource_requested(self, core, args):
         """Every request to launcher.keychron.com (UI thread). Online, files
@@ -456,6 +508,11 @@ class App:
                 args.Response = self._response(core, *hit)
             elif self.offline_mode:
                 args.Response = self._response(core, status=404)
+            elif offline.FALLBACK.match(key) and not offline.SKIP.match(key):
+                # fetched by the app, so a keychron.com failure can fall back
+                deferral = args.GetDeferral()
+                threading.Thread(target=self._fetch_with_fallback, args=(core, args, deferral, key),
+                                 daemon=True).start()
             else:
                 self._wanted.add(key)
         except Exception:
